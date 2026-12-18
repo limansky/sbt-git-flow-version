@@ -3,7 +3,7 @@ import ReleaseTransformations._
 Global / excludeLintKeys += crossSbtVersions
 
 val scala2 = "2.12.21"
-val scala3 = "3.8.4"
+val scala3 = "3.9.0"
 
 lazy val sbtGitFlowVersion = (project in file("."))
   .enablePlugins(SbtPlugin)
@@ -17,7 +17,7 @@ lazy val sbtGitFlowVersion = (project in file("."))
         case _      => Seq("-deprecation", "-unchecked", "-feature")
       }
     },
-    addSbtPlugin("com.github.sbt" % "sbt-git" % "2.2.0"),
+    addSbtPlugin("com.github.sbt" % "sbt-git" % "3.0.0"),
     libraryDependencies ++= {
       val scalaTestV = "3.2.20"
 
@@ -30,7 +30,7 @@ lazy val sbtGitFlowVersion = (project in file("."))
     pluginCrossBuild / sbtVersion := {
       scalaBinaryVersion.value match {
         case "2.12" => "1.2.8"
-        case _      => "2.0.9"
+        case _      => "2.1.3"
       }
     },
     buildSettings,
